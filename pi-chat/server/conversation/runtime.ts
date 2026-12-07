@@ -1,4 +1,5 @@
 import {
+  AgentSessionRuntime,
   createAgentSessionFromServices,
   createAgentSessionRuntime,
   createAgentSessionServices,
@@ -8,20 +9,15 @@ import {
   type CreateAgentSessionRuntimeFactory,
 } from "@earendil-works/pi-coding-agent";
 import type { ConversationRecord } from "./types";
-import type { GlobalConfig } from "@server/config";
 
 export interface RuntimeOptions {
   conversationRecord: ConversationRecord;
-  globalConfig: GlobalConfig;
   modelRuntime: ModelRuntime;
+  runtimesSessionManager:SessionManager
 }
-export async function createRuntime(options: RuntimeOptions) {
-  const { conversationRecord, globalConfig, modelRuntime } = options;
-  const runtimesSessionManager = SessionManager.create(
-    conversationRecord.workspaceDir,
-    globalConfig.sessionsDir,
-    { id: conversationRecord.id },
-  );
+export async function createRuntime(options: RuntimeOptions):Promise<AgentSessionRuntime> {
+  const { conversationRecord, modelRuntime,runtimesSessionManager } = options;
+
   const factory: CreateAgentSessionRuntimeFactory = async ({
     cwd,
     agentDir,
@@ -48,7 +44,7 @@ export async function createRuntime(options: RuntimeOptions) {
     };
   };
 
-  await createAgentSessionRuntime(factory, {
+  return await createAgentSessionRuntime(factory, {
     cwd: conversationRecord.workspaceDir,
     agentDir: getAgentDir(),
     sessionManager: runtimesSessionManager,
