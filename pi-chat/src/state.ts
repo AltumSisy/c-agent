@@ -80,7 +80,7 @@ function addOrUpdateMessage(
   );
 }
 
-export function conversationReducer(
+export function  conversationReducer(
   items: MessageListItem[],
   action: ConversationAction,
 ): MessageListItem[] {

@@ -103,7 +103,7 @@ export class ConversationService {
     const managerSession: ManagerSession = {
       id: record.id,
       runtime,
-      channel: this.getChannel(record.id),
+      channel: this.getEventChannel(record.id),
       status: runtime.session.isStreaming ? "running" : "ready",
       diagnostics: runtime.diagnostics.map((itme) => itme.message),
     };
